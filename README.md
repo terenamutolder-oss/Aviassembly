@@ -17,7 +17,17 @@ Unofficial Unreal Engine 5 recreation of the build-and-fly loop from Aviassembly
 
 This repository is source only. The Unreal Editor is not part of the project, and the game is generated at runtime from C++ so it does not need custom map or Blueprint assets.
 
-## Open and play
+## Play in the browser
+
+The `web` folder is a playable build of the same loop. From the repository root:
+
+```bash
+python -m http.server 8765 --bind 127.0.0.1 --directory web
+```
+
+Then open `http://127.0.0.1:8765/`, choose Campaign, and press Test Flight. Use Throttle + or Shift to take off, and W to pitch up.
+
+## Open the Unreal project
 
 1. Right-click `Aviassembly.uproject` and choose **Generate Visual Studio project files**.
 2. Open the solution and build the **Development Editor** target.

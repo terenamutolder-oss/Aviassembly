@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aviassembly</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="view"></canvas>
+  <div id="hud">
+    <div id="topbar">
+      <strong>AVIASSEMBLY</strong>
+      <span id="stats"></span>
+    </div>
+    <div id="message"></div>
+    <div id="menu" class="panel">
+      <h1>Aviassembly</h1>
+      <p>Build a plane, fly the islands, and bring the cargo home.</p>
+      <button data-mode="campaign">Campaign</button>
+      <button data-mode="creative">Creative</button>
+      <button data-mode="hard">Hard Mode</button>
+      <button id="continue">Continue</button>
+      <p class="note">Playable build of the Unreal project. Original parts and islands.</p>
+    </div>
+    <div id="hangar" class="hidden">
+      <aside id="palette"></aside>
+      <aside id="missions"></aside>
+      <div id="buildbar">
+        <span id="buildinfo"></span>
+        <button id="fly">Test Flight</button>
+        <button id="research">Research</button>
+        <button id="starter">Starter Plane</button>
+        <button id="save">Save</button>
+      </div>
+    </div>
+    <div id="flight" class="hidden">
+      <div id="flightstats"></div>
+      <div id="hint"></div>
+      <div id="flightbar">
+        <button id="throttleUp">Throttle +</button>
+        <button id="throttleDown">Throttle -</button>
+        <button id="resetFlight">Reset</button>
+      </div>
+    </div>
+    <div id="result" class="panel hidden">
+      <h2 id="resultTitle"></h2>
+      <p id="resultBody"></p>
+      <button id="backHangar">Back to Hangar</button>
+    </div>
+  </div>
+  <script src="vendor/three.min.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

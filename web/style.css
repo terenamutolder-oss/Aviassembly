@@ -1,0 +1,26 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #071018; color: #f4f1e8; font-family: Georgia, "Times New Roman", serif; }
+#view { display: block; width: 100%; height: 100%; }
+#hud { position: fixed; inset: 0; pointer-events: none; }
+#hud button, #hud aside, #menu, #result { pointer-events: auto; }
+#topbar { display: flex; justify-content: space-between; padding: 12px 16px; text-shadow: 0 1px 2px #000; }
+#message { padding: 0 16px; color: #ffd27a; min-height: 1.2em; text-shadow: 0 1px 2px #000; }
+.panel { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); width: min(420px, 90vw); padding: 24px; background: rgba(8, 16, 28, 0.88); border: 1px solid #3d5570; }
+.panel h1, .panel h2 { margin: 0 0 8px; color: #f0c96a; }
+.panel button, #buildbar button, #palette button, #missions button { display: block; width: 100%; margin: 8px 0; padding: 10px 12px; border: 0; background: #1d4f78; color: white; font: inherit; cursor: pointer; }
+.panel button:hover, #buildbar button:hover, #palette button:hover, #missions button:hover { background: #2b6ea3; }
+.note { color: #b7c3ce; font-size: 13px; }
+.hidden { display: none !important; }
+#palette, #missions { position: absolute; top: 72px; width: 250px; max-height: calc(100% - 170px); overflow: auto; padding: 8px; background: rgba(8, 16, 28, 0.72); }
+#palette { left: 12px; }
+#missions { right: 12px; }
+#palette button, #missions button { text-align: left; margin: 4px 0; background: #14202c; }
+#palette button.selected, #missions button.accepted { background: #8a5a16; }
+#buildbar { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); display: flex; gap: 8px; align-items: center; padding: 8px; background: rgba(8, 16, 28, 0.8); }
+#buildbar button { width: auto; margin: 0; }
+#buildinfo { max-width: 420px; font-size: 14px; }
+#flightbar { position: absolute; right: 16px; bottom: 16px; display: flex; gap: 8px; }
+#flightbar button { width: auto; margin: 0; padding: 10px 12px; border: 0; background: #1d4f78; color: white; font: inherit; cursor: pointer; }
+#flightstats, #hint { position: absolute; left: 16px; text-shadow: 0 1px 2px #000; white-space: pre; }
+#flightstats { bottom: 48px; }
+#hint { top: 64px; left: 50%; transform: translateX(-50%); }
