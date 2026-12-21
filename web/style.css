@@ -1,26 +1,71 @@
+:root {
+  --ink: #f6f1e6;
+  --muted: #c5d0da;
+  --gold: #f0c56e;
+  --panel: rgba(8, 16, 28, 0.78);
+  --line: rgba(240, 197, 110, 0.35);
+  --blue: #1f6f9a;
+}
 * { box-sizing: border-box; }
-html, body { margin: 0; height: 100%; overflow: hidden; background: #071018; color: #f4f1e8; font-family: Georgia, "Times New Roman", serif; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #071018; color: var(--ink); font-family: "Segoe UI", "Trebuchet MS", sans-serif; }
 #view { display: block; width: 100%; height: 100%; }
 #hud { position: fixed; inset: 0; pointer-events: none; }
-#hud button, #hud aside, #menu, #result { pointer-events: auto; }
-#topbar { display: flex; justify-content: space-between; padding: 12px 16px; text-shadow: 0 1px 2px #000; }
-#message { padding: 0 16px; color: #ffd27a; min-height: 1.2em; text-shadow: 0 1px 2px #000; }
-.panel { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); width: min(420px, 90vw); padding: 24px; background: rgba(8, 16, 28, 0.88); border: 1px solid #3d5570; }
-.panel h1, .panel h2 { margin: 0 0 8px; color: #f0c96a; }
-.panel button, #buildbar button, #palette button, #missions button { display: block; width: 100%; margin: 8px 0; padding: 10px 12px; border: 0; background: #1d4f78; color: white; font: inherit; cursor: pointer; }
-.panel button:hover, #buildbar button:hover, #palette button:hover, #missions button:hover { background: #2b6ea3; }
-.note { color: #b7c3ce; font-size: 13px; }
+#hud button, #hud aside, .panel { pointer-events: auto; }
+#topbar { display: flex; justify-content: space-between; align-items: flex-end; padding: 16px 20px 0; text-shadow: 0 2px 10px rgba(0,0,0,.45); }
+#topbar strong { letter-spacing: 0.18em; font-size: 13px; }
+#modeLabel, #stats { color: var(--muted); margin-left: 12px; font-size: 13px; }
+#message { padding: 6px 20px; color: var(--gold); min-height: 1.4em; text-shadow: 0 2px 8px rgba(0,0,0,.5); }
+.panel {
+  position: absolute; left: 50%; top: 48%; transform: translate(-50%, -50%);
+  width: min(440px, 92vw); padding: 28px;
+  background: linear-gradient(180deg, rgba(16, 32, 48, 0.92), rgba(8, 16, 28, 0.88));
+  border: 1px solid var(--line); border-radius: 18px;
+  box-shadow: 0 24px 60px rgba(0,0,0,.35);
+  backdrop-filter: blur(10px);
+}
+.eyebrow { margin: 0; color: var(--gold); letter-spacing: 0.16em; text-transform: uppercase; font-size: 11px; }
+.panel h1, .panel h2 { margin: 6px 0 8px; font-weight: 650; }
+.panel h1 { font-size: 42px; letter-spacing: -0.03em; }
+.panel p { color: var(--muted); line-height: 1.45; }
+.panel button, #buildbar button, #palette button, #missions button, #flightbar button, #pause button {
+  display: block; width: 100%; margin: 8px 0; padding: 11px 14px; border: 0; border-radius: 10px;
+  background: var(--blue); color: white; font: inherit; cursor: pointer;
+}
+.panel button.ghost { background: transparent; border: 1px solid rgba(255,255,255,.2); }
+.panel button:hover, #buildbar button:hover, #palette button:hover, #missions button:hover, #flightbar button:hover { filter: brightness(1.12); }
+.note { font-size: 13px; }
 .hidden { display: none !important; }
-#palette, #missions { position: absolute; top: 72px; width: 250px; max-height: calc(100% - 170px); overflow: auto; padding: 8px; background: rgba(8, 16, 28, 0.72); }
-#palette { left: 12px; }
-#missions { right: 12px; }
-#palette button, #missions button { text-align: left; margin: 4px 0; background: #14202c; }
+#palette, #missions {
+  position: absolute; top: 78px; width: 250px; max-height: calc(100% - 210px); overflow: auto;
+  padding: 12px; background: var(--panel); border: 1px solid rgba(255,255,255,.08); border-radius: 14px;
+  backdrop-filter: blur(8px);
+}
+#palette { left: 16px; }
+#missions { right: 16px; }
+#palette h2, #missions h2 { margin: 0 0 8px; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); }
+#palette button, #missions button { text-align: left; margin: 5px 0; background: rgba(255,255,255,.06); }
 #palette button.selected, #missions button.accepted { background: #8a5a16; }
-#buildbar { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); display: flex; gap: 8px; align-items: center; padding: 8px; background: rgba(8, 16, 28, 0.8); }
+#buildbar {
+  position: absolute; left: 50%; bottom: 42px; transform: translateX(-50%);
+  display: flex; gap: 16px; align-items: center; padding: 10px 12px;
+  background: var(--panel); border: 1px solid rgba(255,255,255,.08); border-radius: 14px;
+}
+#buildbar .actions { display: flex; gap: 8px; }
 #buildbar button { width: auto; margin: 0; }
-#buildinfo { max-width: 420px; font-size: 14px; }
-#flightbar { position: absolute; right: 16px; bottom: 16px; display: flex; gap: 8px; }
-#flightbar button { width: auto; margin: 0; padding: 10px 12px; border: 0; background: #1d4f78; color: white; font: inherit; cursor: pointer; }
-#flightstats, #hint { position: absolute; left: 16px; text-shadow: 0 1px 2px #000; white-space: pre; }
-#flightstats { bottom: 48px; }
-#hint { top: 64px; left: 50%; transform: translateX(-50%); }
+#buildinfo { max-width: 460px; font-size: 13px; color: var(--muted); }
+#buildhint { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); margin: 0; color: rgba(255,255,255,.75); font-size: 12px; text-shadow: 0 1px 4px #000; }
+#instruments { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; gap: 8px; }
+.gauge {
+  min-width: 88px; padding: 8px 10px; border-radius: 12px; background: rgba(6, 14, 24, 0.72);
+  border: 1px solid rgba(255,255,255,.1); text-align: center;
+}
+.gauge b { display: block; font-size: 22px; font-variant-numeric: tabular-nums; }
+.gauge span { color: var(--muted); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+.gauge.wide { min-width: 140px; }
+#thrbar { display: block; height: 4px; margin-top: 6px; width: 0; background: var(--gold); border-radius: 99px; }
+#warn { position: absolute; top: 78px; left: 50%; transform: translateX(-50%); color: #ffb0a0; font-weight: 700; letter-spacing: 0.12em; text-shadow: 0 2px 8px #000; }
+#hint, #nav { position: absolute; left: 50%; transform: translateX(-50%); text-shadow: 0 2px 8px #000; }
+#hint { top: 58px; }
+#nav { top: 104px; color: #d7ecff; }
+#flightbar { position: absolute; right: 16px; bottom: 108px; display: flex; gap: 8px; }
+#flightbar button { width: auto; margin: 0; }

@@ -10,40 +10,76 @@
 <body>
   <canvas id="view"></canvas>
   <div id="hud">
-    <div id="topbar">
-      <strong>AVIASSEMBLY</strong>
+    <header id="topbar">
+      <div>
+        <strong>AVIASSEMBLY</strong>
+        <span id="modeLabel"></span>
+      </div>
       <span id="stats"></span>
-    </div>
+    </header>
     <div id="message"></div>
+
     <div id="menu" class="panel">
+      <p class="eyebrow">Island flight workshop</p>
       <h1>Aviassembly</h1>
-      <p>Build a plane, fly the islands, and bring the cargo home.</p>
+      <p>Shape a plane from parts, then fly cargo across the islands.</p>
       <button data-mode="campaign">Campaign</button>
       <button data-mode="creative">Creative</button>
       <button data-mode="hard">Hard Mode</button>
-      <button id="continue">Continue</button>
-      <p class="note">Playable build of the Unreal project. Original parts and islands.</p>
+      <button id="continue" class="ghost">Continue</button>
+      <p class="note">Build, take off, and land. Original islands and aircraft.</p>
     </div>
+
     <div id="hangar" class="hidden">
-      <aside id="palette"></aside>
-      <aside id="missions"></aside>
+      <aside id="palette">
+        <h2>Parts</h2>
+        <div id="paletteList"></div>
+      </aside>
+      <aside id="missions">
+        <h2>Missions</h2>
+        <div id="missionList"></div>
+      </aside>
       <div id="buildbar">
-        <span id="buildinfo"></span>
-        <button id="fly">Test Flight</button>
-        <button id="research">Research</button>
-        <button id="starter">Starter Plane</button>
-        <button id="save">Save</button>
+        <div id="buildinfo"></div>
+        <div class="actions">
+          <button id="fly">Test Flight</button>
+          <button id="research">Research</button>
+          <button id="starter">Starter Plane</button>
+          <button id="save">Save</button>
+        </div>
       </div>
+      <p id="buildhint">Click to place · Right-drag to orbit · R rotate · M mirror · Z undo</p>
     </div>
+
     <div id="flight" class="hidden">
-      <div id="flightstats"></div>
       <div id="hint"></div>
+      <div id="instruments">
+        <div class="gauge"><b id="spd">0</b><span>Speed</span></div>
+        <div class="gauge"><b id="alt">0</b><span>Altitude</span></div>
+        <div class="gauge"><b id="hdg">0</b><span>Heading</span></div>
+        <div class="gauge wide">
+          <b id="thr">0%</b>
+          <span>Throttle</span>
+          <i id="thrbar"></i>
+        </div>
+        <div class="gauge"><b id="fuel">0</b><span>Fuel</span></div>
+      </div>
+      <div id="warn"></div>
+      <div id="nav"></div>
       <div id="flightbar">
         <button id="throttleUp">Throttle +</button>
         <button id="throttleDown">Throttle -</button>
         <button id="resetFlight">Reset</button>
       </div>
     </div>
+
+    <div id="pause" class="panel hidden">
+      <h2>Paused</h2>
+      <p>The flight is holding.</p>
+      <button id="resume">Resume</button>
+      <button id="pauseHangar" class="ghost">Return to Hangar</button>
+    </div>
+
     <div id="result" class="panel hidden">
       <h2 id="resultTitle"></h2>
       <p id="resultBody"></p>
