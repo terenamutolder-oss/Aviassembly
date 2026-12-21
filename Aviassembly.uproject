@@ -1,0 +1,16 @@
+{
+	"FileVersion": 3,
+	"EngineAssociation": "5.4",
+	"Category": "",
+	"Description": "Unofficial Unreal Engine recreation of a build-and-fly plane sandbox inspired by Aviassembly.",
+	"Modules": [
+		{
+			"Name": "Aviassembly",
+			"Type": "Runtime",
+			"LoadingPhase": "Default",
+			"AdditionalDependencies": [
+				"Engine"
+			]
+		}
+	]
+}
