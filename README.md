@@ -1,6 +1,6 @@
 # Aviassembly
 
-Unofficial Unreal Engine 5 recreation of the build-and-fly loop from Aviassembly. This project uses original code, primitive shapes, and its own islands. It does not include assets, names of missions, or code from the commercial game.
+Unofficial Unreal Engine 5 recreation of the build-and-fly loop from Aviassembly. This project uses original code, original low-poly models, and its own islands. It does not include assets, names of missions, or code from the commercial game.
 
 ## What you can do
 
@@ -79,6 +79,8 @@ Hold Shift to take off, pull up with W once the speed is above the stall speed, 
 - `Source/Aviassembly/AviAircraftDesign.*` — grid placement, balance, and saved designs
 - `Source/Aviassembly/AviFlightModel.*` — lift, drag, thrust, stall, ground handling, and crashes
 - `Source/Aviassembly/AviWorldBuilder.*` — islands, runways, ocean, and the fire
+- `web/models/*.glb` — original aircraft-part, hangar, tower, and tree models used by the browser build
+- `tools/build_models.py` — regenerates those GLB files
 - `Source/Aviassembly/AviGameMode.*` — menu, hangar, missions, and flight flow
 - `Saved/AviSave.json` — campaign progress, written after play on a machine that has run the game
 

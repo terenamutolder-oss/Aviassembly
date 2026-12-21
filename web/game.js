@@ -93,6 +93,9 @@
   }
   scene.add(clouds);
 
+  const modelCache = {};
+  const scenery = [];
+
   function addTree(x, y, z, color, scale) {
     const tree = new THREE.Group();
     const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.25 * scale, 0.35 * scale, 2.2 * scale, 6), new THREE.MeshLambertMaterial({ color: 0x6a4630 }));
@@ -102,7 +105,9 @@
     trunk.castShadow = crown.castShadow = true;
     tree.add(trunk, crown);
     tree.position.set(x, y, z);
+    tree.userData = { kind: "tree", color, scale };
     scene.add(tree);
+    scenery.push(tree);
   }
 
   for (const a of AIRPORTS) {
@@ -122,18 +127,27 @@
       stripe.position.set(a.x + s * 16, a.h + 0.32, a.z);
       scene.add(stripe);
     }
-    const tower = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 1.8, 12, 10), new THREE.MeshLambertMaterial({ color: 0xe8e2d4 }));
-    tower.position.set(a.x - 18, a.h + 6, a.z + 26);
-    tower.castShadow = true;
+    const tower = new THREE.Group();
+    tower.position.set(a.x - 18, a.h, a.z + 26);
+    tower.userData = { kind: "tower" };
+    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 1.8, 12, 10), new THREE.MeshLambertMaterial({ color: 0xe8e2d4 }));
+    shaft.position.y = 6;
+    shaft.castShadow = true;
     const cab = new THREE.Mesh(new THREE.BoxGeometry(5, 2.2, 5), new THREE.MeshLambertMaterial({ color: 0x7eb0c8 }));
-    cab.position.set(a.x - 18, a.h + 12.4, a.z + 26);
-    const hangar = new THREE.Mesh(new THREE.BoxGeometry(22, 9, 14), new THREE.MeshLambertMaterial({ color: 0xcfc6b4 }));
-    hangar.position.set(a.x + 8, a.h + 4.5, a.z + 32);
-    hangar.castShadow = true;
+    cab.position.y = 12.4;
+    tower.add(shaft, cab);
+    const hangar = new THREE.Group();
+    hangar.position.set(a.x + 8, a.h, a.z + 32);
+    hangar.userData = { kind: "hangar" };
+    const walls = new THREE.Mesh(new THREE.BoxGeometry(22, 9, 14), new THREE.MeshLambertMaterial({ color: 0xcfc6b4 }));
+    walls.position.y = 4.5;
+    walls.castShadow = true;
     const roof = new THREE.Mesh(new THREE.ConeGeometry(16, 4, 4), new THREE.MeshLambertMaterial({ color: 0x8d4a3a }));
-    roof.position.set(a.x + 8, a.h + 11, a.z + 32);
+    roof.position.y = 11;
     roof.rotation.y = Math.PI / 4;
-    scene.add(tower, cab, hangar, roof);
+    hangar.add(walls, roof);
+    scene.add(tower, hangar);
+    scenery.push(tower, hangar);
     for (let t = 0; t < 14; t++) {
       const ang = t * 0.9 + a.x * 0.01;
       const rad = a.r * (0.45 + (t % 5) * 0.08);
@@ -302,7 +316,41 @@
     return new THREE.MeshStandardMaterial(Object.assign({ color, roughness: 0.55, metalness: 0.08 }, extras || {}));
   }
 
+  function tintClone(root, color, names) {
+    root.traverse((obj) => {
+      if (!obj.isMesh) return;
+      obj.material = obj.material.clone();
+      if (names.includes(obj.material.name)) obj.material.color.setHex(color);
+      obj.castShadow = true;
+      obj.receiveShadow = true;
+    });
+  }
+
+  function applySceneryModels() {
+    for (const holder of scenery) {
+      const src = modelCache[holder.userData.kind];
+      if (!src) continue;
+      while (holder.children.length) holder.remove(holder.children[0]);
+      const model = src.clone(true);
+      if (holder.userData.kind === "tree") {
+        model.scale.setScalar(holder.userData.scale);
+        tintClone(model, holder.userData.color, ["leaf"]);
+      } else {
+        tintClone(model, 0xffffff, []);
+      }
+      holder.add(model);
+    }
+  }
+
   function makePartMesh(part, size) {
+    const cached = modelCache[part.id];
+    if (cached) {
+      const group = cached.clone(true);
+      tintClone(group, part.color, ["paint", "paintmetal"]);
+      const prop = group.getObjectByName("propeller");
+      if (prop) props.push(prop);
+      return group;
+    }
     const d = partDef(part.id);
     const group = new THREE.Group();
     const color = part.color;
@@ -823,6 +871,21 @@
   resize();
   refreshUi();
   setMessage("Choose a mode to begin.");
+
+  async function loadGameModels() {
+    if (!window.AviModels) return;
+    const ids = PARTS.map((part) => part.id).concat(["hangar", "tower", "tree"]);
+    try {
+      const loaded = await Promise.all(ids.map((id) => AviModels.loadGlb("models/" + id + ".glb")));
+      ids.forEach((id, index) => { modelCache[id] = loaded[index]; });
+      applySceneryModels();
+      if (phase === "hangar") rebuildPlane(hangarOrigin, false);
+      if ((phase === "flight" || phase === "paused") && flight) rebuildPlane(planeGroup.position.clone(), true);
+    } catch (err) {
+      console.warn(err);
+    }
+  }
+  loadGameModels();
 
   let last = performance.now();
   function frame(now) {
